@@ -1,0 +1,146 @@
+[MID_PS_KEYHELP_FREE_CAMERA]
+Free Camera
+
+[MID_PFC_STICK_L]
+Move
+
+[MID_PFC_STICK_R]
+Look
+
+[MID_PFC_DPAD_UD]
+Up/Down
+
+[MID_PFC_DPAD_LR]
+Left/Right
+
+[MID_PFC_TILT]
+Tilt
+
+[MID_PFC_ZOOM_OUT]
+Zoom Out
+
+[MID_PFC_ZOOM_IN]
+Zoom In
+
+[MID_PFC_PHOTO_CMD]
+Menu
+
+[MID_PFC_RESET_FIELD]
+Reset
+
+[MID_PFC_RESET_SCENE]
+Scene
+
+[MID_PFC_MENU_LOAD]
+Load Scene
+
+[MID_PFC_MENU_SAVE]
+Save Scene
+
+[MID_PFC_MENU_TOD]
+Time of Day
+
+[MID_PFC_TOD_MORNING]
+Morning
+
+[MID_PFC_TOD_DAY]
+Day
+
+[MID_PFC_TOD_EVENING]
+Evening
+
+[MID_PFC_TOD_NIGHT]
+Night
+
+[MID_PFC_CAM_RESET_XY]
+Reset Camera [X:def Y:scene]
+
+[MID_PFC_CAM_RESET_X]
+Reset Camera [X:default]
+
+[MID_PFC_CAM_POS]
+Position
+
+[MID_PFC_CAM_PITCH]
+Pitch
+
+[MID_PFC_CAM_YAW]
+Yaw
+
+[MID_PFC_CAM_ROLL]
+Roll
+
+[MID_PFC_CAM_FOV]
+FOV
+
+[MID_PFC_CAM_PHOTO]
+>>> Take Photo <<<
+
+[MID_PFC_NEW_SCENE]
+[New Scene]
+
+[MID_PFC_TITLE_PHOTO_CMD]
+Photo Command
+
+[MID_PFC_TITLE_CAM_CTRL]
+Camera Control
+
+[MID_PFC_TITLE_TOD]
+Time of Day
+
+[MID_PFC_TITLE_SAVE]
+Save Scene
+
+[MID_PFC_TITLE_LOAD]
+Load Scene
+
+[MID_PFC_HELP_SELECT]
+Select an option
+
+[MID_PFC_HELP_ADJUST]
+With the desired setting highlighted, $Icon("X") Reset Default   $Icon("Y") Reset Scene
+
+[MID_PFC_HELP_TOD]
+Select time of day
+
+[MID_PFC_HELP_SAVE]
+Select slot or create new
+
+[MID_PFC_HELP_LOAD]
+$Icon("X") Delete   $Icon("Y") Rename
+
+[MID_PFC_DLG_DELETE]
+Delete scene
+
+[MID_PFC_DLG_SAVED]
+Saved
+
+[MID_PFC_DLG_YES]
+Yes
+
+[MID_PFC_DLG_NO]
+No
+
+[MID_PFC_DLG_OK]
+OK
+
+[MID_PFC_KB_EDIT]
+Edit Camera Value
+
+[MID_PFC_KB_NAME]
+Name Your Preset
+
+[MID_PFC_KB_RENAME]
+Rename Scene
+
+[MID_PFC_KB_ENTER]
+Enter new name
+
+[MID_PFC_NOTICE_DELETED]
+Scene deleted
+
+[MID_PFC_NOTICE_RENAMED]
+Renamed to
+
+[MID_PFC_CURRENT]
+(Current)
