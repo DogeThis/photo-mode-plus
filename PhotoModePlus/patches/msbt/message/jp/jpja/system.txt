@@ -25,6 +25,12 @@
 [MID_PFC_PHOTO_CMD]
 メニュー
 
+[MID_PFC_CHR_PLACE]
+配置
+
+[MID_PFC_CHR_MODE]
+スポット
+
 [MID_PFC_RESET_FIELD]
 リセット
 
@@ -73,6 +79,27 @@
 [MID_PFC_CAM_FOV]
 FOV
 
+[MID_PFC_CAM_SENS]
+感度
+
+[MID_PFC_SENS_VLOW]
+とても遅い
+
+[MID_PFC_SENS_LOW]
+遅い
+
+[MID_PFC_SENS_NORMAL]
+普通
+
+[MID_PFC_SENS_HIGH]
+速い
+
+[MID_PFC_SENS_VHIGH]
+とても速い
+
+[MID_PFC_SENS_LUNATIC]
+ルナティック
+
 [MID_PFC_CAM_PHOTO]
 ＞＞＞ 撮影 ＜＜＜
 
@@ -98,7 +125,7 @@ FOV
 項目を選択してください
 
 [MID_PFC_HELP_ADJUST]
-設定を選んで、$Icon("X") 初期リセット   $Icon("Y") シーンリセット
+$Icon("A") 値を入力   $Icon("X") 初期リセット   $Icon("Y") シーンリセット
 
 [MID_PFC_HELP_TOD]
 時間帯を選択してください
@@ -125,7 +152,10 @@ $Icon("X") 削除   $Icon("Y") 名前変更
 OK
 
 [MID_PFC_KB_EDIT]
-カメラの値を入力
+値を入力
+
+[MID_PFC_KB_HINT_RANGE]
+範囲
 
 [MID_PFC_KB_NAME]
 シーン名を入力
@@ -144,3 +174,192 @@ OK
 
 [MID_PFC_CURRENT]
 （現在）
+
+[MID_PFC_CHR_POS]
+位置
+
+[MID_PFC_CHR_ROT]
+回転
+
+[MID_PFC_CHR_RESET]
+キャラリセット ［X：初期］
+
+[MID_PFC_HELP_CHR_CTRL]
+$Icon("StickL") 移動   $Icon("StickR") 回転   $Icon("Up")$Icon("Down") 高さ   $Icon("L")$Icon("R") 切替   $Icon("Y") 高速   $Icon("X") テレポート   $Icon("StickL")3 接地   $Icon("Plus") 表情   $Icon("Minus") その他
+
+[MID_PFC_HELP_CHR_CTRL_FAST]
+$Icon("StickL") 移動   $Icon("StickR") 回転   $Icon("Up")$Icon("Down") 高さ   $Icon("L")$Icon("R") 切替   $Icon("Y") 低速   $Icon("X") テレポート   $Icon("StickL")3 接地   $Icon("Plus") 表情   $Icon("Minus") その他
+
+[MID_PFC_CHR_GROUND]
+接地
+
+[MID_PFC_HELP_CHR_ADJ]
+$Icon("X") 初期リセット
+
+[MID_PFC_CMD_SAVE_SCENE]
+シーン保存
+
+[MID_PFC_CMD_LOAD_SCENE]
+シーン読込
+
+[MID_PFC_CMD_SAVE_SPOT]
+カスタムフォトスポット保存
+
+[MID_PFC_CMD_LOAD_SPOT]
+カスタムフォトスポット読込
+
+[MID_PFC_CMD_JUMP_SPOT]
+デフォルトスポットへ移動
+
+[MID_PFC_CMD_MOVE_ALL]
+全員をカメラ前に移動
+
+[MID_PFC_CMD_EXIT]
+フォトモード終了
+
+[MID_PFC_EXIT_CONFIRM]
+フォトモードを終了しますか？
+
+[MID_PFC_EXIT_YES]
+終了
+
+[MID_PFC_EXIT_CANCEL]
+キャンセル
+
+[MID_PFC_TELE_SLOT]
+スロット移動
+
+[MID_PFC_TELE_ALL]
+全員をここに移動
+
+[MID_PFC_EXPR_DEFAULT]
+ポーズの表情を使う
+
+[MID_PFC_CHR_LOOKAT]
+視線
+
+[MID_PFC_KB_SPOT_NAME]
+フォトスポット名
+
+[MID_PFC_KB_SCENE_NAME]
+シーン名
+
+[MID_PFC_ON]
+ON
+
+[MID_PFC_OFF]
+OFF
+
+[MID_PFC_CHR_MOVE_SPEED]
+移動速度
+
+[MID_PFC_LOC_SPOT]
+スポット
+
+[MID_PFC_FACE_ANGRY]
+怒り
+
+[MID_PFC_FACE_DIE]
+倒れ
+
+[MID_PFC_FACE_NORMAL]
+通常
+
+[MID_PFC_FACE_PAIN]
+苦痛
+
+[MID_PFC_FACE_RELAX]
+リラックス
+
+[MID_PFC_FACE_SAD]
+悲しみ
+
+[MID_PFC_FACE_SERIOUS]
+真剣
+
+[MID_PFC_FACE_SHY]
+照れ
+
+[MID_PFC_FACE_SMILE]
+笑顔
+
+[MID_PFC_FACE_STANDBY]
+待機
+
+[MID_PFC_FACE_STATUS]
+ステータス
+
+[MID_PFC_FACE_STRIKE]
+攻撃
+
+[MID_PFC_FACE_SURPRISE]
+驚き
+
+[MID_PFC_LOOKAT_CAMERA]
+カメラ
+
+[MID_PFC_LOOKAT_CAMERA_PLUS]
+カメラ+
+
+[MID_PFC_LOOKAT_CAMERA_ALWAYS]
+カメラ（常時）
+
+[MID_PFC_LOOKAT_CAMERA_EXTRA]
+カメラ（全方位）
+
+[MID_PFC_LOOKAT_FREE]
+フリー
+
+[MID_PFC_LOOKAT_CHAR]
+キャラ
+
+[MID_PFC_TITLE_EXPRESSION]
+表情
+
+[MID_PFC_HELP_EXPRESSION]
+スクロールでプレビュー   $Icon("A") 決定   $Icon("B") 元に戻す
+
+[MID_PFC_EXPR_NONE]
+表情なし
+
+[MID_PFC_TITLE_LIGHT_CTRL]
+ライト操作
+
+[MID_PFC_LIGHT_L3]
+3 ライト
+
+[MID_PFC_CAM_R3]
+3 カメラ
+
+[MID_PFC_HELP_LIGHT]
+$Icon("A") 値を入力   $Icon("X") 初期リセット
+
+[MID_PFC_GMAP_PHOTO_WALK]
+散策
+
+[MID_PFC_TITLE_EXPLORATION]
+散策
+
+[MID_PFC_HELP_EXPLORATION]
+$Icon("A") 決定   $Icon("B") 閉じる
+
+[MID_PFC_FAST]
+高速
+
+[MID_PFC_SLOW]
+低速
+
+[MID_PFC_THIS_LOCATION]
+（この場所）
+
+[MID_PFC_CMD_SHOW_PLAYER]
+プレイヤー表示
+
+[MID_PFC_CMD_HIDE_PLAYER]
+プレイヤー非表示
+
+[MID_PFC_CMD_SHOW_MAP]
+マップキャラ表示
+
+[MID_PFC_CMD_HIDE_MAP]
+マップキャラ非表示

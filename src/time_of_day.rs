@@ -2,7 +2,7 @@
 //! Handles switching between Morning, Day, Evening, Night
 
 use engage::hub::hubsequence::HubSequence;
-use crate::state::CURRENT_TIMEZONE;
+use crate::state::SESSION;
 use crate::bindings::{
     hub_variable_set_timezone, custom_rp_set_lut_mode, gameobject_find,
     gameobject_get_component, hub_variable_get_current_scene_name, hub_env_load,
@@ -31,6 +31,42 @@ fn get_system_type_for_class(namespace: &str, name: &str) -> Option<*const u8> {
     Some(reflection_type as *const _ as *const u8)
 }
 
+// ============================================
+// Shared menu helpers (used by both Somniel and Kizuna TimeOfDay items)
+// ============================================
+
+use engage::menu::{BasicMenuItem, BasicMenuItemAttribute};
+use engage::mess::Mess;
+use unity::prelude::*;
+
+/// Shared get_name for TimeOfDay menu items.
+pub extern "C" fn tod_get_name(this: &mut BasicMenuItem, _method_info: OptionalMethod) -> &'static Il2CppString {
+    let mid = match this.index {
+        0 => "MID_PFC_TOD_MORNING",
+        1 => "MID_PFC_TOD_DAY",
+        2 => "MID_PFC_TOD_EVENING",
+        3 => "MID_PFC_TOD_NIGHT",
+        _ => return "???".into(),
+    };
+    Mess::get(mid)
+}
+
+/// Shared build_attributes for TimeOfDay menu items.
+pub extern "C" fn tod_build_attributes(this: &mut BasicMenuItem, _method_info: OptionalMethod) -> BasicMenuItemAttribute {
+    unsafe {
+        let item_index = if this.index < 0 {
+            *(&this.index as *const i32).offset(1)
+        } else {
+            this.index
+        };
+        if item_index == SESSION.timezone {
+            BasicMenuItemAttribute::Disable
+        } else {
+            BasicMenuItemAttribute::Enable
+        }
+    }
+}
+
 /// Change the time of day (timezone) with full visual update
 /// Handles: HubVariable, LUT, HubEnv.Load coroutine, HubEnvSub, Sound, Effect, BGM
 pub fn change_time_of_day(new_timezone: i32) {
@@ -39,7 +75,7 @@ pub fn change_time_of_day(new_timezone: i32) {
 
         // 1. Update the game's timezone variable (persists to save)
         hub_variable_set_timezone(new_timezone, None);
-        CURRENT_TIMEZONE = new_timezone;
+        SESSION.timezone = new_timezone;
 
         // 2. Update color grading LUT (immediate visual change)
         custom_rp_set_lut_mode(new_timezone, None);
@@ -114,6 +150,10 @@ pub fn change_time_of_day(new_timezone: i32) {
             hub_sequence_play_bgm_hub(hub_seq, 0, None);
             println!("[PhotoMode+] BGM updated");
         }
+
+        // 6. Reset light override and re-read new timezone's sun angles as baseline
+        crate::light_control::reset_light_state();
+        crate::light_control::init_light_values();
 
         println!("[PhotoMode+] Time of day change complete: {}", get_timezone_name(new_timezone));
     }

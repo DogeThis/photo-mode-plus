@@ -25,6 +25,12 @@ Zoom In
 [MID_PFC_PHOTO_CMD]
 Menu
 
+[MID_PFC_CHR_PLACE]
+Placement
+
+[MID_PFC_CHR_MODE]
+Spot
+
 [MID_PFC_RESET_FIELD]
 Reset
 
@@ -73,6 +79,27 @@ Roll
 [MID_PFC_CAM_FOV]
 FOV
 
+[MID_PFC_CAM_SENS]
+Sensitivity
+
+[MID_PFC_SENS_VLOW]
+Very Low
+
+[MID_PFC_SENS_LOW]
+Low
+
+[MID_PFC_SENS_NORMAL]
+Normal
+
+[MID_PFC_SENS_HIGH]
+High
+
+[MID_PFC_SENS_VHIGH]
+Very High
+
+[MID_PFC_SENS_LUNATIC]
+Lunatic
+
 [MID_PFC_CAM_PHOTO]
 >>> Take Photo <<<
 
@@ -98,7 +125,7 @@ Load Scene
 Select an option
 
 [MID_PFC_HELP_ADJUST]
-With the desired setting highlighted, $Icon("X") Reset Default   $Icon("Y") Reset Scene
+$Icon("A") Edit Value   $Icon("X") Reset to Default   $Icon("Y") Reset to Scene
 
 [MID_PFC_HELP_TOD]
 Select time of day
@@ -125,7 +152,10 @@ No
 OK
 
 [MID_PFC_KB_EDIT]
-Edit Camera Value
+Edit Value
+
+[MID_PFC_KB_HINT_RANGE]
+Range
 
 [MID_PFC_KB_NAME]
 Name Your Preset
@@ -144,3 +174,192 @@ Renamed to
 
 [MID_PFC_CURRENT]
 (Current)
+
+[MID_PFC_CHR_POS]
+Position
+
+[MID_PFC_CHR_ROT]
+Rotation
+
+[MID_PFC_CHR_RESET]
+Reset Character [X:default]
+
+[MID_PFC_HELP_CHR_CTRL]
+$Icon("StickL") Move   $Icon("StickR") Rotate   $Icon("Up")$Icon("Down") Height   $Icon("L")$Icon("R") Switch   $Icon("Y") Fast   $Icon("X") Teleport   $Icon("StickL")3 Ground   $Icon("Plus") Expression   $Icon("Minus") More
+
+[MID_PFC_HELP_CHR_CTRL_FAST]
+$Icon("StickL") Move   $Icon("StickR") Rotate   $Icon("Up")$Icon("Down") Height   $Icon("L")$Icon("R") Switch   $Icon("Y") Slow   $Icon("X") Teleport   $Icon("StickL")3 Ground   $Icon("Plus") Expression   $Icon("Minus") More
+
+[MID_PFC_CHR_GROUND]
+Grounding
+
+[MID_PFC_HELP_CHR_ADJ]
+$Icon("X") Reset to Default
+
+[MID_PFC_CMD_SAVE_SCENE]
+Save Scene
+
+[MID_PFC_CMD_LOAD_SCENE]
+Load Scene
+
+[MID_PFC_CMD_SAVE_SPOT]
+Save as Custom Photo Spot
+
+[MID_PFC_CMD_LOAD_SPOT]
+Load Custom Photo Spot
+
+[MID_PFC_CMD_JUMP_SPOT]
+Jump to Default Spot
+
+[MID_PFC_CMD_MOVE_ALL]
+Move All to Camera
+
+[MID_PFC_CMD_EXIT]
+Exit Photo Mode
+
+[MID_PFC_EXIT_CONFIRM]
+Exit photo mode?
+
+[MID_PFC_EXIT_YES]
+Exit
+
+[MID_PFC_EXIT_CANCEL]
+Cancel
+
+[MID_PFC_TELE_SLOT]
+Move Slot
+
+[MID_PFC_TELE_ALL]
+Move All Here
+
+[MID_PFC_EXPR_DEFAULT]
+Use Pose Expression
+
+[MID_PFC_CHR_LOOKAT]
+Look At
+
+[MID_PFC_KB_SPOT_NAME]
+Photo Spot Name
+
+[MID_PFC_KB_SCENE_NAME]
+Scene Name
+
+[MID_PFC_ON]
+ON
+
+[MID_PFC_OFF]
+OFF
+
+[MID_PFC_CHR_MOVE_SPEED]
+Move Speed
+
+[MID_PFC_LOC_SPOT]
+Spot
+
+[MID_PFC_FACE_ANGRY]
+Angry
+
+[MID_PFC_FACE_DIE]
+Die
+
+[MID_PFC_FACE_NORMAL]
+Normal
+
+[MID_PFC_FACE_PAIN]
+Pain
+
+[MID_PFC_FACE_RELAX]
+Relax
+
+[MID_PFC_FACE_SAD]
+Sad
+
+[MID_PFC_FACE_SERIOUS]
+Serious
+
+[MID_PFC_FACE_SHY]
+Shy
+
+[MID_PFC_FACE_SMILE]
+Smile
+
+[MID_PFC_FACE_STANDBY]
+StandBy
+
+[MID_PFC_FACE_STATUS]
+Status
+
+[MID_PFC_FACE_STRIKE]
+Strike
+
+[MID_PFC_FACE_SURPRISE]
+Surprise
+
+[MID_PFC_LOOKAT_CAMERA]
+Camera
+
+[MID_PFC_LOOKAT_CAMERA_PLUS]
+Camera+
+
+[MID_PFC_LOOKAT_CAMERA_ALWAYS]
+Camera (Always)
+
+[MID_PFC_LOOKAT_CAMERA_EXTRA]
+Camera (Extra)
+
+[MID_PFC_LOOKAT_FREE]
+Free
+
+[MID_PFC_LOOKAT_CHAR]
+Char
+
+[MID_PFC_TITLE_EXPRESSION]
+Expression
+
+[MID_PFC_HELP_EXPRESSION]
+Scroll to preview   $Icon("A") Confirm   $Icon("B") Revert
+
+[MID_PFC_EXPR_NONE]
+No Expressions
+
+[MID_PFC_TITLE_LIGHT_CTRL]
+Light Control
+
+[MID_PFC_LIGHT_L3]
+3 Light
+
+[MID_PFC_CAM_R3]
+3 Camera
+
+[MID_PFC_HELP_LIGHT]
+$Icon("A") Edit Value   $Icon("X") Reset to Default
+
+[MID_PFC_GMAP_PHOTO_WALK]
+Exploration
+
+[MID_PFC_TITLE_EXPLORATION]
+Exploration
+
+[MID_PFC_HELP_EXPLORATION]
+$Icon("A") Visit   $Icon("B") Close
+
+[MID_PFC_FAST]
+Fast
+
+[MID_PFC_SLOW]
+Slow
+
+[MID_PFC_THIS_LOCATION]
+(This Location)
+
+[MID_PFC_CMD_SHOW_PLAYER]
+Show Player
+
+[MID_PFC_CMD_HIDE_PLAYER]
+Hide Player
+
+[MID_PFC_CMD_SHOW_MAP]
+Show Map Characters
+
+[MID_PFC_CMD_HIDE_MAP]
+Hide Map Characters

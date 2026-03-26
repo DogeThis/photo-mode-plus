@@ -1,6 +1,6 @@
 [package]
 name = "photo-mode-plus"
-version = "0.25.3"
+version = "0.32.35"
 authors = []
 edition = "2021"
 
@@ -11,13 +11,14 @@ titleid = "0100a6301214e000" # Fire Emblem Engage
 crate-type = ["cdylib"]
 
 [dependencies]
-skyline = { git = "https://github.com/Raytwo/skyline-rs", branch = "preview" }
+skyline = { git = "https://github.com/Raytwo/skyline-rs" }
 engage = { git = "https://github.com/DivineDragonFanClub/engage" }
 unity = { git = "https://github.com/DivineDragonFanClub/unity" }
+cobapi = { git = "https://github.com/DivineDragonFanClub/cobapi" }
 
 # For preset save/load
 serde = { version = "1.0", features = ["derive"] }
-toml = "0.8"
+toml = "0.5"
 
 # For state machine button masks
 bitflags = "2.4"
