@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Book Count="1">
-	<Sheet Name="キーヘルプ" Count="329">
+	<Sheet Name="キーヘルプ" Count="330">
 		<Header>
 			<Param Name="キーヘルプID" Ident="KHID" Type="PublicArray" Min="" Max="" Chg="" />
 			<Param Name="ボタン" Ident="ButtonIndex" Type="s8" Min="" Max="" Chg="" />
@@ -120,6 +120,7 @@
 			<Param KHID="" ButtonIndex="10" MID="MID_KEYHELP_MENU" />
 			<Param KHID="" ButtonIndex="4" MID="MID_KEYHELP_GMAP_MOVE_NEWEST" />
 			<Param KHID="" ButtonIndex="7" MID="MID_KEYHELP_GMAP_FREE_CAMERA" />
+			<Param KHID="" ButtonIndex="5" MID="MID_PFC_GMAP_PHOTO_WALK" />
 			<Param KHID="KHID_GMAP_移動中" ButtonIndex="" MID="" />
 			<Param KHID="" ButtonIndex="1" MID="MID_KEYHELP_MENU_RETURN" />
 			<Param KHID="KHID_拠点" ButtonIndex="" MID="" />
@@ -127,10 +128,12 @@
 			<Param KHID="" ButtonIndex="5" MID="MID_KEYHELP_DASH" />
 			<Param KHID="" ButtonIndex="2" MID="MID_MENU_HUB_MAP_CHECK" />
 			<Param KHID="" ButtonIndex="10" MID="MID_KEYHELP_MENU" />
+			<Param KHID="" ButtonIndex="11" MID="MID_ProfileCard_Photo" />
 			<Param KHID="KHID_絆リザルト" ButtonIndex="" MID="" />
 			<Param KHID="" ButtonIndex="8" MID="MID_KEYHELP_MAP_ACTION" />
 			<Param KHID="" ButtonIndex="5" MID="MID_KEYHELP_DASH" />
 			<Param KHID="" ButtonIndex="10" MID="MID_KEYHELP_MENU" />
+			<Param KHID="" ButtonIndex="11" MID="MID_ProfileCard_Photo" />
 			<Param KHID="KHID_指輪磨き_通常" ButtonIndex="" MID="" />
 			<Param KHID="" ButtonIndex="5" MID="MID_Hub_Ring_Cleaning_BrushStrong" />
 			<Param KHID="" ButtonIndex="0" MID="MID_Hub_Ring_Cleaning_Brush" />
@@ -309,28 +312,41 @@
 			<Param KHID="" ButtonIndex="10" MID="MID_PS_KEYHELP_UI_ON" />
 			<!-- PhotoFreeCam: Override photo mode controls with free cam -->
 			<Param KHID="KHID_写真撮影_撮影モード" ButtonIndex="" MID="" />
-			<Param KHID="" ButtonIndex="18" MID="MID_PFC_STICK_L" />
-			<Param KHID="" ButtonIndex="19" MID="MID_PFC_STICK_R" />
+			<Param KHID="" ButtonIndex="19" MID="MID_PFC_CAM_R3" />
+			<Param KHID="" ButtonIndex="18" MID="MID_PFC_LIGHT_L3" />
 			<Param KHID="" ButtonIndex="14" MID="MID_PFC_DPAD_UD" />
-			<Param KHID="" ButtonIndex="17" MID="MID_PFC_DPAD_LR" />
 			<Param KHID="" ButtonIndex="6" MID="MID_PFC_TILT" />
-			<Param KHID="" ButtonIndex="7" MID="MID_PFC_ZOOM_OUT" />
 			<Param KHID="" ButtonIndex="8" MID="MID_PFC_ZOOM_IN" />
+			<Param KHID="" ButtonIndex="7" MID="MID_PFC_ZOOM_OUT" />
 			<Param KHID="" ButtonIndex="11" MID="MID_PFC_PHOTO_CMD" />
 			<Param KHID="KHID_写真撮影_写真確認" ButtonIndex="" MID="" />
 			<Param KHID="" ButtonIndex="0" MID="MID_PS_KEYHELP_SAVE" />
 			<Param KHID="" ButtonIndex="1" MID="MID_PS_KEYHELP_NO_SAVE" />
 			<!-- PhotoFreeCam: Custom key help sets -->
 			<Param KHID="KHID_PFC_FreeCam" ButtonIndex="" MID="" />
-			<Param KHID="" ButtonIndex="18" MID="MID_PFC_STICK_L" />
-			<Param KHID="" ButtonIndex="19" MID="MID_PFC_STICK_R" />
+			<Param KHID="" ButtonIndex="19" MID="MID_PFC_CAM_R3" />
+			<Param KHID="" ButtonIndex="18" MID="MID_PFC_LIGHT_L3" />
 			<Param KHID="" ButtonIndex="14" MID="MID_PFC_DPAD_UD" />
-			<Param KHID="" ButtonIndex="17" MID="MID_PFC_DPAD_LR" />
 			<Param KHID="" ButtonIndex="6" MID="MID_PFC_TILT" />
-			<Param KHID="" ButtonIndex="7" MID="MID_PFC_ZOOM_OUT" />
 			<Param KHID="" ButtonIndex="8" MID="MID_PFC_ZOOM_IN" />
-			<Param KHID="" ButtonIndex="2" MID="MID_KEYHELP_MENU_UI_HIDE" />
+			<Param KHID="" ButtonIndex="7" MID="MID_PFC_ZOOM_OUT" />
+			<Param KHID="" ButtonIndex="3" MID="MID_PFC_FAST" />
+			<Param KHID="" ButtonIndex="0" MID="MID_PFC_CHR_PLACE" />
+			<Param KHID="" ButtonIndex="10" MID="MID_PFC_CHR_MODE" />
 			<Param KHID="" ButtonIndex="11" MID="MID_PFC_PHOTO_CMD" />
+			<Param KHID="" ButtonIndex="2" MID="MID_KEYHELP_MENU_UI_HIDE" />
+			<Param KHID="KHID_PFC_FreeCam_Fast" ButtonIndex="" MID="" />
+			<Param KHID="" ButtonIndex="19" MID="MID_PFC_CAM_R3" />
+			<Param KHID="" ButtonIndex="18" MID="MID_PFC_LIGHT_L3" />
+			<Param KHID="" ButtonIndex="14" MID="MID_PFC_DPAD_UD" />
+			<Param KHID="" ButtonIndex="6" MID="MID_PFC_TILT" />
+			<Param KHID="" ButtonIndex="8" MID="MID_PFC_ZOOM_IN" />
+			<Param KHID="" ButtonIndex="7" MID="MID_PFC_ZOOM_OUT" />
+			<Param KHID="" ButtonIndex="3" MID="MID_PFC_SLOW" />
+			<Param KHID="" ButtonIndex="0" MID="MID_PFC_CHR_PLACE" />
+			<Param KHID="" ButtonIndex="10" MID="MID_PFC_CHR_MODE" />
+			<Param KHID="" ButtonIndex="11" MID="MID_PFC_PHOTO_CMD" />
+			<Param KHID="" ButtonIndex="2" MID="MID_KEYHELP_MENU_UI_HIDE" />
 			<Param KHID="KHID_PFC_PhotoCmd" ButtonIndex="" MID="" />
 			<Param KHID="" ButtonIndex="0" MID="MID_KEYHELP_MENU_DECIDE" />
 			<Param KHID="" ButtonIndex="1" MID="MID_KEYHELP_MENU_RETURN" />

@@ -3,17 +3,23 @@
 //! Replaces 15+ independent boolean flags with a single state enum.
 //! Invalid states are unrepresentable by design.
 
-use crate::types::{CameraField, FreeCamState, MenuMode};
+use crate::types::{CharacterField, FreeCamState, MenuMode};
 
-/// Main state machine - only ONE state at a time
+/// Main state machine - only ONE state at a time.
+/// This is the unified superset covering both Somniel and Kizuna paths.
 #[derive(Clone, Debug)]
 pub enum PhotoState {
-    /// Not in photo mode (hooks pass through to game)
+    /// Not in photo mode (hooks pass through to game).
+    /// Somniel: between photo sessions. Kizuna: normal hub walking.
     Inactive,
 
     /// Free camera active, processing input
-    /// MINUS opens PhotoCommand, R3 opens CameraControl
+    /// MINUS opens PhotoCommand, R3 opens CameraControl, L3 opens CharacterControl
     FreeCam,
+
+    /// Character control mode - sticks directly control character position/rotation
+    /// No menu visible. L3 opens precision menu, B returns to FreeCam.
+    CharacterControl,
 
     /// Menu open - camera input blocked, menu handles input via vtable
     Menu(MenuContext),
@@ -31,6 +37,23 @@ pub enum PhotoState {
     /// Transitioning between states (waiting for button release)
     /// Prevents input from leaking to game or triggering immediate actions
     Transition(TransitionContext),
+
+    /// Vanilla photo menus open (slot selector, edit dispos, or submenu).
+    /// Kizuna-only: bound to HubSequence, waiting for child-died via m_Child null check.
+    VanillaMenus,
+
+    /// Async operation in progress (spot apply, scene restore).
+    /// Input blocked, waiting for proc to complete.
+    AsyncOp(AsyncOpKind),
+}
+
+/// What kind of async operation is running.
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub enum AsyncOpKind {
+    /// Photo spot apply proc — applying slot positions after camera already set
+    SpotApply,
+    /// Scene restore proc — loading characters from scene data
+    SceneRestore,
 }
 
 impl Default for PhotoState {
@@ -107,7 +130,19 @@ pub enum KeyboardPurpose {
     RenamingScene(usize),
 
     /// Editing a camera field value
-    EditingCameraField(CameraField),
+    EditingCameraField(crate::camera_control::CameraField),
+
+    /// Editing a character field value
+    EditingCharacterField(CharacterField),
+
+    /// Editing a light field value
+    EditingLightField(crate::light_control::LightField),
+
+    /// Naming a photo spot to save (kizuna)
+    NamingSpot,
+
+    /// Naming a kizuna scene to save
+    NamingKizunaScene,
 }
 
 impl KeyboardContext {
@@ -138,12 +173,48 @@ impl KeyboardContext {
         }
     }
 
-    pub fn for_camera_field(field: CameraField, frame: u32, original: Option<FreeCamState>) -> Self {
+    pub fn for_camera_field(field: crate::camera_control::CameraField, frame: u32) -> Self {
         Self {
             purpose: KeyboardPurpose::EditingCameraField(field),
-            return_to: Some(MenuMode::CameraControl),  // Returns to Camera Control
+            return_to: Some(MenuMode::CameraControl),
             frame_opened: frame,
-            original_camera: original,
+            original_camera: None,
+        }
+    }
+
+    pub fn for_character_field(field: CharacterField, frame: u32) -> Self {
+        Self {
+            purpose: KeyboardPurpose::EditingCharacterField(field),
+            return_to: Some(MenuMode::CharacterControl),  // Returns to Character Control menu
+            frame_opened: frame,
+            original_camera: None,
+        }
+    }
+
+    pub fn for_light_field(field: crate::light_control::LightField, frame: u32) -> Self {
+        Self {
+            purpose: KeyboardPurpose::EditingLightField(field),
+            return_to: Some(MenuMode::LightControl),
+            frame_opened: frame,
+            original_camera: None,
+        }
+    }
+
+    pub fn for_spot_name(frame: u32) -> Self {
+        Self {
+            purpose: KeyboardPurpose::NamingSpot,
+            return_to: None,  // Goes to FreeCam after save
+            frame_opened: frame,
+            original_camera: None,
+        }
+    }
+
+    pub fn for_kizuna_scene_name(frame: u32) -> Self {
+        Self {
+            purpose: KeyboardPurpose::NamingKizunaScene,
+            return_to: None,  // Goes to FreeCam after save
+            frame_opened: frame,
+            original_camera: None,
         }
     }
 }
@@ -172,6 +243,8 @@ pub enum DialogPurpose {
     SaveConfirmation,
     /// Confirming scene rename success
     RenameConfirmation,
+    /// Confirming exit from kizuna photo mode
+    ExitConfirmation,
 }
 
 impl DialogContext {
@@ -199,6 +272,13 @@ impl DialogContext {
         }
     }
 
+    pub fn for_exit_confirm() -> Self {
+        Self {
+            purpose: DialogPurpose::ExitConfirmation,
+            return_to: MenuMode::None,
+            highlighted_slot: 0,
+        }
+    }
 }
 
 // ============================================
@@ -258,6 +338,30 @@ pub enum TransitionTarget {
         slot: usize,
         original_camera: Option<FreeCamState>,
     },
+
+    /// Return to character control mode (from CharacterControl menu)
+    CharacterControlMode,
+
+    /// Return to inactive state (kizuna: resume hub walking)
+    Inactive,
+
+    /// Open a specific menu (used when ACall triggers a new menu)
+    OpenMenu(MenuMode),
+
+    /// Open software keyboard for a specific purpose
+    OpenKeyboard {
+        purpose: KeyboardPurpose,
+        return_to: Option<MenuMode>,
+    },
+
+    /// Open exit confirmation dialog (kizuna)
+    OpenExitDialog,
+
+    /// Start an async operation (spot apply, scene restore)
+    StartAsyncOp(AsyncOpKind),
+
+    /// Exit photo mode entirely
+    Exit,
 }
 
 impl TransitionContext {
@@ -281,6 +385,55 @@ impl TransitionContext {
             waiting_for: buttons,
         }
     }
+
+    pub fn to_character_control(buttons: ButtonMask) -> Self {
+        Self {
+            target: TransitionTarget::CharacterControlMode,
+            waiting_for: buttons,
+        }
+    }
+
+    pub fn to_inactive(buttons: ButtonMask) -> Self {
+        Self {
+            target: TransitionTarget::Inactive,
+            waiting_for: buttons,
+        }
+    }
+
+    pub fn to_open_menu(mode: MenuMode, buttons: ButtonMask) -> Self {
+        Self {
+            target: TransitionTarget::OpenMenu(mode),
+            waiting_for: buttons,
+        }
+    }
+
+    pub fn to_keyboard(purpose: KeyboardPurpose, return_to: Option<MenuMode>, buttons: ButtonMask) -> Self {
+        Self {
+            target: TransitionTarget::OpenKeyboard { purpose, return_to },
+            waiting_for: buttons,
+        }
+    }
+
+    pub fn to_exit_dialog(buttons: ButtonMask) -> Self {
+        Self {
+            target: TransitionTarget::OpenExitDialog,
+            waiting_for: buttons,
+        }
+    }
+
+    pub fn to_async_op(kind: AsyncOpKind, buttons: ButtonMask) -> Self {
+        Self {
+            target: TransitionTarget::StartAsyncOp(kind),
+            waiting_for: buttons,
+        }
+    }
+
+    pub fn to_exit(buttons: ButtonMask) -> Self {
+        Self {
+            target: TransitionTarget::Exit,
+            waiting_for: buttons,
+        }
+    }
 }
 
 // ============================================
@@ -295,18 +448,20 @@ bitflags::bitflags! {
         const X  = 0b0000_0100;
         const Y  = 0b0000_1000;
         const R3 = 0b0001_0000;
+        const L3 = 0b0010_0000;
     }
 }
 
 impl ButtonMask {
     /// Check if all tracked buttons are currently released
     /// Pass the current button state from Pad
-    pub fn all_released(&self, a: bool, b: bool, x: bool, y: bool, r3: bool) -> bool {
+    pub fn all_released(&self, a: bool, b: bool, x: bool, y: bool, r3: bool, l3: bool) -> bool {
         (!self.contains(ButtonMask::A) || !a) &&
         (!self.contains(ButtonMask::B) || !b) &&
         (!self.contains(ButtonMask::X) || !x) &&
         (!self.contains(ButtonMask::Y) || !y) &&
-        (!self.contains(ButtonMask::R3) || !r3)
+        (!self.contains(ButtonMask::R3) || !r3) &&
+        (!self.contains(ButtonMask::L3) || !l3)
     }
 }
 
@@ -321,7 +476,8 @@ impl ButtonMask {
 ///   │     ├── LoadPreset    ──── B → PhotoCommand
 ///   │     ├── SavePreset    ──── B → PhotoCommand
 ///   │     └── TimeOfDay     ──── B → PhotoCommand
-///   └── CameraControl (R3)  ──── B → FreeCam
+///   ├── CameraControl (R3)  ──── B → FreeCam
+///   └── CharacterControl (L3) ── B → CharacterControlMode
 /// ```
 pub fn parent_menu_for(mode: MenuMode) -> Option<MenuMode> {
     match mode {
@@ -331,5 +487,13 @@ pub fn parent_menu_for(mode: MenuMode) -> Option<MenuMode> {
         MenuMode::SavePreset => Some(MenuMode::PhotoCommand),
         MenuMode::TimeOfDay => Some(MenuMode::PhotoCommand),
         MenuMode::CameraControl => None,  // B goes to FreeCam
+        MenuMode::CharacterControl => None,  // B goes to CharacterControlMode (special-cased in custom_b_call)
+        MenuMode::LightControl => None,  // B goes to FreeCam
+        MenuMode::Teleport => None,  // B goes to CharacterControlMode (special-cased)
+        MenuMode::Expression => None,  // B goes to CharacterControlMode (special-cased)
+        // Kizuna submenus — all return to FreeCam on B
+        MenuMode::SpotList => None,
+        MenuMode::SceneList => None,
+        MenuMode::Locator => None,
     }
 }
